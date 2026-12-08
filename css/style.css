@@ -1,0 +1,95 @@
+/* Seeking I
+   Colours are set once here. Change a value and it updates everywhere. */
+:root {
+  --night: #070a1c;          /* page background */
+  --text: #e6e9f5;           /* main text */
+  --muted: #a9b0cc;          /* secondary text */
+  --purple: #a24bf0;         /* from the logo */
+  --cyan: #5fe1f2;           /* logo glow */
+  --green: #3fe07a;          /* the "i" */
+  --panel: rgba(0, 185, 255, 0.08);
+  --panel-line: rgba(95, 225, 242, 0.22);
+  --radius: 10px;
+  --max: 46rem;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--night);
+  color: var(--text);
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Starry background stays still while the page scrolls */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(0, 0, 15, 0.62), rgba(0, 0, 15, 0.78)),
+    url("../img/night-sky.webp") center / cover no-repeat;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--cyan); }
+a:hover { color: var(--green); }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--cyan); color: var(--night); padding: 0.5rem 1rem; }
+.skip:focus { left: 1rem; }
+
+/* Logo header */
+header { padding: 4.5rem 0 3rem; }
+header img { width: 100%; max-width: 40rem; margin: 0 auto; }
+header h1 { position: absolute; left: -9999px; } /* page title for search engines and screen readers */
+
+/* Content panels */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius);
+  padding: 2rem 2.25rem;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(4px);
+}
+.panel h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 0.9rem;
+  color: #fff;
+}
+.panel p { color: var(--text); }
+.panel p + p { margin-top: 1rem; }
+.panel .note { color: var(--muted); }
+
+/* Link buttons */
+.links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.links a, .button {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--panel-line);
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  background: rgba(7, 10, 28, 0.5);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.links a:hover, .button:hover { border-color: var(--cyan); color: var(--cyan); }
+.button.primary { background: var(--purple); border-color: var(--purple); color: #fff; }
+.button.primary:hover { background: #8a36d6; border-color: #8a36d6; color: #fff; }
+
+footer { padding: 2rem 0 4rem; text-align: center; color: var(--muted); font-size: 0.9rem; }
+footer p + p { margin-top: 0.5rem; }
+
+@media (max-width: 36rem) {
+  header { padding: 3rem 0 2rem; }
+  .panel { padding: 1.5rem 1.35rem; }
+  .panel h2 { font-size: 1.4rem; }
+}
